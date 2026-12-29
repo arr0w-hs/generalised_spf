@@ -21,7 +21,7 @@ With an editable installation, changes to Python files in `src/generalised_spf/`
 Run this command in the same environment to check the package location and load the decoder modules.
 
 ```bash
-python -c "import generalised_spf as gspf; print(gspf.__file__); from gspf import tableau, stabiliser_code, decoder_methods, generalised_spf; print('Imports successful')"
+python -c "from generalised_spf import tableau, stabiliser_code, decoder_methods, gspf, code_importer; print('Imports successful')"
 ```
 
 For an editable installation, the path should end in `src/generalised_spf/__init__.py`. The final message confirms that all four modules loaded.
@@ -36,13 +36,20 @@ For an editable installation, the path should end in `src/generalised_spf/__init
 | `decoder_methods` | Provide shared routines for decoding |
 | `gspf` | Find logical representatives using generalised stabiliser pathfinding |
 
-## Development
+## Benchmarks and simulations
 
-Keep reusable code in `src/generalised_spf/` and correctness tests in `tests/`. Run the following commands from the repository root to install the test dependencies and run the test suite.
+The `tests/` directory contains scripts for benchmarking decoding algorithms, estimating loss thresholds and reproducing numerical results.
+
+Install the additional research dependencies using
 
 ```bash
-python -m pip install -e ".[test]"
-python -m pytest tests/
+python -m pip install -e ".[research]"
+```
+
+Run individual scripts from the repository root, for example
+
+```bash
+python tests/gspf_benchmark.py
 ```
 
 ## Licence

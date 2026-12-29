@@ -90,7 +90,7 @@ ms = True
 out_dict = defaultdict(list)
 cache = []
 fail_list = []
-
+print(data_directory)
 if code == "bb":
     _,_,H,_,_ = bb_tableau(bb_tuples[code_size])
 elif code == "rsc":

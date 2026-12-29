@@ -453,7 +453,7 @@ def _time_call(fn):
 
 def build_code(a, b):
     if FAMILY == "surface_code":
-        from src.generalised_spf.code_importer import surface_code
+        from generalised_spf.code_importer import surface_code
         _, _, H, _, _ = surface_code(int(a))
         T = ta.to_gf2_tableau(H)
         return T, T.shape[1] // 2

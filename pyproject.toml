@@ -36,6 +36,3 @@ Repository = "https://github.com/arr0w-hs/generalised_spf"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

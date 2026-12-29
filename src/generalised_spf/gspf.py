@@ -619,9 +619,9 @@ def generalised_spf_logical_heuristic(tableau, lost_qubits: list,g:int,
 
 
 if __name__ == "__main__":
-    from gspf_tests import test_gspf
+    from .gspf_tests import test_gspf
     import time
-    from code_importer import rotated_surface_code, surface_code
+    from .code_importer import rotated_surface_code, surface_code
     # numq = 20
     # g = nx.erdos_renyi_graph(numq, 0.57)
     # # g = nx.cycle_graph(numq)

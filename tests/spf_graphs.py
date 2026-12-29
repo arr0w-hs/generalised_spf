@@ -222,7 +222,7 @@ def sample_lost_nodes(in_adj : np.ndarray , loss_probability):
 #     return xlogi, zlogi, gen
 
 if __name__ == "__main__":
-    from src.generalised_spf.stabiliser_code import create_graph_code
+    from generalised_spf.stabiliser_code import create_graph_code
 
 
     plt.figure()

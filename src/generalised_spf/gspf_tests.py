@@ -114,7 +114,7 @@ def test_gspf(tableau, x_logi, z_logi, measurements, lost_qubits, g=1, printing 
         return True
 
 if __name__ == "__main__":
-    from generalised_spf import create_graph_code
+    from generalised_spf.stabiliser_code import create_graph_code
 
 
     numq=13
