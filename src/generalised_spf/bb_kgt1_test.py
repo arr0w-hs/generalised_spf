@@ -14,9 +14,9 @@ Repeats over several random loss patterns.
 """
 import numpy as np
 from galois import GF2
-import tableau as ta
-import stabiliser_code as sc
-from gspf import generalised_spf_logical_heuristic
+from . import tableau as ta
+from . import stabiliser_code as sc
+from .gspf import generalised_spf_logical_heuristic
 
 # ---- BB code constructor (self-contained) -----------------------------------
 def _shift(N):

@@ -3,9 +3,9 @@ from ldpc import BpOsdDecoder
 from galois import GF2
 import networkx as nx
 from typing import Literal
-import src.generalised_spf.stabiliser_code as sc
-from src.generalised_spf.tableau import tableau2paulistring
-import src.generalised_spf.tableau as ta
+from . import stabiliser_code as sc
+from .tableau import tableau2paulistring
+from . import tableau as ta
 
 
 def create_error_probs_from_logical(num_qubits: int, logical, p_base: float = 0.1, p_punish: float = 0.02):

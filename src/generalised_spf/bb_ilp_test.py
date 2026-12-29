@@ -7,9 +7,9 @@ stabiliser_code.py, ortools). target_qubit=None (avoids the k=1-only
 find_anti_commuting_logi_at_O path)."""
 import numpy as np
 from galois import GF2
-import tableau as ta
-import stabiliser_code as sc
-from gspf import generalised_spf_logical
+from . import tableau as ta
+from . import stabiliser_code as sc
+from . import gspf as gspf
 
 def _shift(N):
     S=np.zeros((N,N),dtype=int)
@@ -71,7 +71,7 @@ if __name__=="__main__":
         lost=[q for q in range(n) if rng.random()<0.10]
         ntot+=1
         try:
-            res,early,_=generalised_spf_logical(T, [], lost, g,
+            res,early,_=gspf.generalised_spf_logical(T, [], lost, g,
                                                 target_qubit=None,
                                                 minimise_support=True,
                                                 max_time=120)

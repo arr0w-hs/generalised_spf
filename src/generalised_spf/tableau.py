@@ -1,10 +1,9 @@
 """for finding fidelity of qubit encoding/decoding"""
 import random
-from collections import defaultdict
 import numpy as np
 from galois import GF2
 import galois
-import src.generalised_spf.stabiliser_code as sc
+from . import stabiliser_code as sc
 
 
 

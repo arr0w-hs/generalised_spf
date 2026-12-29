@@ -1,10 +1,8 @@
-import os
+
 import numpy as np
 from galois import GF2
-import tableau as ta
-import stabiliser_code as sc
-import networkx as nx
-import decoder_methods as dc
+from . import tableau as ta
+from . import stabiliser_code as sc
 
 from ortools.sat.python import cp_model
 

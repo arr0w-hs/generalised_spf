@@ -1,10 +1,9 @@
 
 import numpy as np
 import time
-from galois import GF2
-import src.generalised_spf.tableau as ta
-import src.generalised_spf.stabiliser_code as sc
-import src.generalised_spf.decoder_methods as dc
+from . import tableau as ta
+from . import stabiliser_code as sc
+from . import decoder_methods as dc
 from ortools.sat.python import cp_model
 
 

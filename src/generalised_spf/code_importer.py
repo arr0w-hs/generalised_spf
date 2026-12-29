@@ -5,7 +5,7 @@ from qecsim.models.planar import PlanarCode
 from qecsim.models.rotatedplanar import RotatedPlanarCode
 from qecsim.models.toric import ToricCode
 from qecsim.models.rotatedtoric import RotatedToricCode
-import tableau as ta
+from . import tableau as ta
 from typing import Literal
 
 

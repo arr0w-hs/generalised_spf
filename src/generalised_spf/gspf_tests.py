@@ -2,8 +2,8 @@
 from galois import GF2
 import numpy as np
 import networkx as nx
-import tableau as ta
-import stabiliser_code as sc
+from . import tableau as ta
+from . import stabiliser_code as sc
 
 
 def stabiliser_logical_commutation_check(stab_tableau : list[list], x_logi, z_logi, fail, printing):
@@ -38,8 +38,9 @@ def x_and_z_logical_anticommutation(x_logi, z_logi, g, fail, printing):
         # print("X and Z logical anticommute on the following qubits", res1)
         if printing:
             print("The number of logical anticommutations =", len(res1))
-            if len(res1) > g:
-                print("Anti-commutation of logicals exceeds g")
+        if len(res1) > g:
+            fail.append("Anti-commutation of logicals exceeds g")
+            print("Anti-commutation of logicals exceeds g")
     if printing:
         print("Logical anticommutation test complete.")
 
@@ -85,7 +86,7 @@ def logical_commute_with_measurements(x_logi, z_logi, measurement, fail, printin
     return fail
 
 
-def test_gspf(tableau, x_logi, z_logi, measurements, lost_qubits, g=0, printing = False):
+def test_gspf(tableau, x_logi, z_logi, measurements, lost_qubits, g=1, printing = False):
     failure = []
     if x_logi is None or z_logi is None:
         return None

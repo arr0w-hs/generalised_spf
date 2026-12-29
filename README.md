@@ -1,4 +1,4 @@
-# Generalised Stabiliser Path Findin (g-SPF)
+# Generalised Stabiliser Path Finding (g-SPF)
 
 A Python package for studying qubit loss in graph and stabiliser codes. It includes tools for constructing graph codes, working with Pauli operators in tableau form, and finding logical operators using generalised stabiliser pathfinding (g-SPF).
 
@@ -21,10 +21,10 @@ With an editable installation, changes to Python files in `src/generalised_spf/`
 Run this command in the same environment to check the package location and load the decoder modules.
 
 ```bash
-python -c "import generalised_spf as gspf; print(gspf.__file__); from generalised_spf import tableau, stabiliser_code, decoder_methods, generalised_spf; print('Imports successful')"
+python -c "import generalised_spf as gspf; print(gspf.__file__); from gspf import tableau, stabiliser_code, decoder_methods, generalised_spf; print('Imports successful')"
 ```
 
-For an editable installation, the path should end in `src/generalised_SPF/__init__.py`. The final message confirms that all four modules loaded.
+For an editable installation, the path should end in `src/generalised_spf/__init__.py`. The final message confirms that all four modules loaded.
 
 ## Core modules
 
@@ -34,7 +34,7 @@ For an editable installation, the path should end in `src/generalised_SPF/__init
 | `code_importer` | Construct stabiliser codes (RSC, BB, standard SC) and obtain logical operators and stabiliser generators |
 | `tableau` | Convert between tableau and Pauli representations and check commutation |
 | `decoder_methods` | Provide shared routines for decoding |
-| `generalised_spf` | Find logical representatives using generalised stabiliser pathfinding |
+| `gspf` | Find logical representatives using generalised stabiliser pathfinding |
 
 ## Development
 

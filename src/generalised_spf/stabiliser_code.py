@@ -1,11 +1,8 @@
 import numpy as np
+import networkx as nx
 import galois
 from galois import GF2
-import src.generalised_spf.tableau as ta
-import networkx as nx
-from itertools import product
-
-from ortools.sat.python import cp_model
+from . import tableau as ta
 
 
 # def create_graph_code_based_on_spf(in_adj : np.array, code_node : int = 0):

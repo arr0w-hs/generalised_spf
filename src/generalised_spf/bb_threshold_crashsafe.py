@@ -2,15 +2,14 @@ import time
 from pathlib import Path
 import numpy as np
 import csv
-import matplotlib.pyplot as plt
-from galois import GF2
 import pandas as pd
-from generalised_spf import generalised_spf_logical, gspf_ilp, generalised_spf_logical_heuristic
-import stabiliser_code as sc
-import tableau as ta
-from code_importer import rotated_surface_code, surface_code, bb_tableau
+
+from . import stabiliser_code as sc
+from . import tableau as ta
+from .gspf import generalised_spf_logical, gspf_ilp, generalised_spf_logical_heuristic
+from .code_importer import rotated_surface_code, surface_code, bb_tableau
 from collections import defaultdict
-from gspf_tests import test_gspf
+from .gspf_tests import test_gspf
 
 
 def sample_lost_masks(num_qubits, p, num_shots=1, exclude=None, rng=None):
