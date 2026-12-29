@@ -1,11 +1,11 @@
 import numpy as np
-import src.generalised_spf.stabiliser_code as sc
-from ldpc import BpDecoder, BpOsdDecoder
 from galois import GF2
 import networkx as nx
 import galois
-from src.generalised_spf.stabiliser_code import create_graph_code
-from src.generalised_spf.tableau import tableau2paulistring
+from ldpc import BpDecoder, BpOsdDecoder
+import generalised_spf.stabiliser_code as sc
+from generalised_spf.stabiliser_code import create_graph_code
+from generalised_spf.tableau import tableau2paulistring
 
 
 def pass_to_decoder(T,X_logicals,lost_qubits:list,CSS:bool,logical_qubits:list=[0],rounds:int=1,max_iter:int=100):

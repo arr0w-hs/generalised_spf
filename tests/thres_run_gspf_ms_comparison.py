@@ -1,19 +1,17 @@
 import time
-import os
 from pathlib import Path
 import numpy as np
 import csv
-import matplotlib.pyplot as plt
-from galois import GF2
 import pandas as pd
 import ast
-from src.generalised_spf.gspf import generalised_spf_logical, gspf_ilp ,generalised_spf_logical_heuristic
-import src.generalised_spf.stabiliser_code as sc
-import src.generalised_spf.tableau as ta
-from src.generalised_spf.code_importer import rotated_surface_code, surface_code,bb_tableau
-from collections import defaultdict
-from src.generalised_spf.gspf_tests import test_gspf
 import random
+from collections import defaultdict
+
+from generalised_spf.gspf import generalised_spf_logical, gspf_ilp ,generalised_spf_logical_heuristic
+import generalised_spf.stabiliser_code as sc
+import generalised_spf.tableau as ta
+from generalised_spf.code_importer import rotated_surface_code, surface_code,bb_tableau
+from generalised_spf.gspf_tests import test_gspf
 from spf_graphs import crazy_graph, hexagonal_lattice, triangular_lattice
 
 time.sleep(random.uniform(1, 10))

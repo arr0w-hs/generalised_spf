@@ -9,8 +9,6 @@ import networkx as nx
 import csv
 from collections import defaultdict
 from pathlib import Path
-from matplotlib.lines import Line2D
-from matplotlib.colors import LogNorm
 
 
 plt.rcParams.update({'font.size': 12})

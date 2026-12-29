@@ -6,15 +6,14 @@ import csv
 import matplotlib.pyplot as plt
 from galois import GF2
 import pandas as pd
-# from threshold import compute_teleportation_rate
-from src.generalised_spf.gspf import generalised_spf_logical, gspf_ilp ,generalised_spf_logical_heuristic
-import src.generalised_spf.stabiliser_code as sc
-import src.generalised_spf.tableau as ta
-from spf_graphs import crazy_graph, hexagonal_lattice, triangular_lattice
-from collections import defaultdict
-from src.generalised_spf.gspf_tests import test_gspf
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+# from threshold import compute_teleportation_rate
+import generalised_spf.stabiliser_code as sc
+import generalised_spf.tableau as ta
+from generalised_spf.gspf import generalised_spf_logical, gspf_ilp ,generalised_spf_logical_heuristic
+from spf_graphs import crazy_graph, hexagonal_lattice, triangular_lattice
+from generalised_spf.gspf_tests import test_gspf
 
 
 time.sleep(random.uniform(1, 100))

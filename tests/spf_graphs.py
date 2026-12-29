@@ -4,9 +4,9 @@ import numpy as np
 import networkx as nx
 import matplotlib.pyplot as plt
 from galois import GF2
-import src.generalised_spf.tableau as ta
 
-from src.generalised_spf.gspf import generalised_spf_logical
+import generalised_spf.tableau as ta
+from generalised_spf.gspf import generalised_spf_logical
 
 def crazy_graph(width, length, output_node=True):
     graph = nx.Graph()

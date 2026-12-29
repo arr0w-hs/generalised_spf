@@ -17,17 +17,21 @@ import numpy as np
 import networkx as nx
 import matplotlib.pyplot as plt
 
-import src.generalised_spf.tableau as ta
-from src.generalised_spf.stabiliser_code import create_graph_code
-from src.generalised_spf.gspf import (
-    generalised_spf_logical,
-    generalised_spf_logical_heuristic,
-)
+from generalised_spf import tableau as ta
+from generalised_spf import stabiliser_code as sc
+from generalised_spf import decoder_methods as dc
+from generalised_spf import code_importer as ci
+from generalised_spf import gspf
+
+
+# from generalised_spf.stabiliser_code import create_graph_code
+# from generalised_spf.gspf import (
+#     generalised_spf_logical,
+#     generalised_spf_logical_heuristic,
+# )
 # sub-modules whose routines the heuristic calls -- imported so they can be
 # wrapped for phase timing / exhaustion counting (see instrumentation below).
-import src.generalised_spf.stabiliser_code as _sc
-import src.generalised_spf.decoder_methods as _dc
-import src.generalised_spf.gspf as _gspf_mod
+
 
 
 # ============================ configuration =================================
@@ -165,7 +169,7 @@ def _install_probe(module, name, label, track_none=False):
 # BEFORE the probe so the probe times the cached (fast) call. Returns copies so
 # callers that mutate the logicals list (update_T_and_logi_after_loss) can't
 # corrupt the cached value. T_clean bases don't match the key and recompute.
-_REAL_FIND_BASIS = _sc.find_logical_op_basis
+_REAL_FIND_BASIS = sc.find_logical_op_basis
 _BASIS_CACHE = {"key": None, "value": None}
 
 
@@ -197,18 +201,18 @@ def _prime_basis_cache(tableau_matrix, n_qubits):
     _BASIS_CACHE["key"] = _basis_key(tableau_matrix)
 
 
-_sc.find_logical_op_basis = _cached_find_logical_op_basis
+sc.find_logical_op_basis = _cached_find_logical_op_basis
 
-_install_probe(_sc, "find_logical_op_basis", "basis")
-_install_probe(_gspf_mod, "update_T_and_logi_after_loss", "clean")
+_install_probe(sc, "find_logical_op_basis", "basis")
+_install_probe(gspf, "update_T_and_logi_after_loss", "clean")
 _install_probe(ta, "turn_into_symplectic_basis", "symplectic")
 # coset-search phase (track_none: None return = decoder failed its validity
 # check -- no support on target / syndrome not reproduced / all-zero)
-_install_probe(_dc, "find_first_short_logical_in_coset", "bp_first",
+_install_probe(dc, "find_first_short_logical_in_coset", "bp_first",
                track_none=True)
-_install_probe(_dc, "find_short_second_logical_in_coset", "bp_second",
+_install_probe(dc, "find_short_second_logical_in_coset", "bp_second",
                track_none=True)
-_install_probe(_sc, "find_anti_commuting_logi_at_O", "anti_second",
+_install_probe(sc, "find_anti_commuting_logi_at_O", "anti_second",
                track_none=True)
 
 
@@ -464,7 +468,7 @@ def build_code(a, b):
         return T, T.shape[1] // 2
     G = GRAPH_FAMILIES[FAMILY](a, b)
     adj = nx.to_numpy_array(G, nodelist=sorted(G.nodes()), dtype=np.uint16)
-    _, _, stabi = create_graph_code(adj)
+    _, _, stabi = sc.create_graph_code(adj)
     T = ta.to_gf2_tableau(stabi)
     num_qubits = T.shape[1] // 2
     return T, num_qubits
@@ -495,7 +499,7 @@ def run_benchmark():
 
 # --- g-SPF heuristic ---
                 def _heur():
-                    return generalised_spf_logical_heuristic(
+                    return gspf.generalised_spf_logical_heuristic(
                         T, lost, G, target_qubit=target,
                     )
 
@@ -513,7 +517,7 @@ def run_benchmark():
 
                 # --- g-SPF (ILP) ---
                 def _ilp():
-                    res, _, _ = generalised_spf_logical(
+                    res, _, _ = gspf.generalised_spf_logical(
                         T, [], lost, G,
                         target_qubit=target,
                         max_time=MAX_TIME,
@@ -537,7 +541,7 @@ def run_benchmark():
                 def _supp(res):
                     if not res.get("success"):
                         return None
-                    s = _sc.pair_support(res.get("x"), res.get("z"), target, True)
+                    s = sc.pair_support(res.get("x"), res.get("z"), target, True)
                     return None if (s is None or s == "Nan") else int(s)
 
                 ilp_supp  = _supp(ilp_res)

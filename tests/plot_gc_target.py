@@ -5,8 +5,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 import networkx as nx
-from matplotlib.lines import Line2D
-from matplotlib.colors import LogNorm
 
 
 plt.rcParams.update({'font.size': 12})

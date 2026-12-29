@@ -1,5 +1,4 @@
 import os
-import pandas as pd
 from pathlib import Path
 import csv
 from collections import defaultdict
